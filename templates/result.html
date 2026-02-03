@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Disease Prediction Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="result-container">
+        <div class="result-card">
+            <h1>Your Heart Disease Risk Assessment</h1>
+            
+            {% if result.prediction == 1 %}
+                <div class="result-high-risk">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h2>High Risk Detected</h2>
+                    <p class="probability">Probability: {{ result.probability }}%</p>
+                    <p>Our analysis indicates you may be at risk for heart disease. Please consult with a healthcare professional.</p>
+                </div>
+            {% else %}
+                <div class="result-low-risk">
+                    <i class="fas fa-heart"></i>
+                    <h2>Low Risk Detected</h2>
+                    <p class="probability">Probability: {{ result.probability }}%</p>
+                    <p>Our analysis indicates you have a low risk of heart disease. Continue maintaining a healthy lifestyle.</p>
+                </div>
+            {% endif %}
+
+            <div class="summary">
+                <h3>Your Input Summary</h3>
+                <div class="summary-grid">
+                    <div class="summary-item">
+                        <span>Age</span>
+                        <strong>{{ result.features.age }}</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Sex</span>
+                        <strong>{{ result.features.sex }}</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Chest Pain Type</span>
+                        <strong>{{ result.features.cp }}</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Blood Pressure</span>
+                        <strong>{{ result.features.trestbps }} mm Hg</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Cholesterol</span>
+                        <strong>{{ result.features.chol }} mg/dl</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Max Heart Rate</span>
+                        <strong>{{ result.features.thalach }}</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="recommendations">
+                <h3>Recommendations</h3>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Schedule regular check-ups with your doctor</li>
+                    <li><i class="fas fa-check-circle"></i> Maintain a balanced diet low in saturated fats</li>
+                    <li><i class="fas fa-check-circle"></i> Engage in regular physical activity</li>
+                    <li><i class="fas fa-check-circle"></i> Monitor your blood pressure and cholesterol levels</li>
+                    <li><i class="fas fa-check-circle"></i> Avoid smoking and limit alcohol consumption</li>
+                </ul>
+            </div>
+
+            <div class="actions">
+                <a href="/predict" class="btn">New Assessment</a>
+                <a href="/" class="btn secondary">Back to Home</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
